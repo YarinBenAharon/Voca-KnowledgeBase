@@ -1,8 +1,8 @@
-playbook:
-  Live Monitoring Failed
+id: PBK-002
+type: playbook
+name: Live Monitoring Failed
 
 steps:
-  - verify_invite_generated
-  - verify_bargein_name
+  - verify_invite
+  - verify_bargein
   - verify_teams_policy
-  - verify_auto_answer

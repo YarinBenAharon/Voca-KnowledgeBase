@@ -1,13 +1,14 @@
-component: Voca IVR
+id: CMP-001
+type: component
+name: Voca IVR
+
+source_of_truth:
+  - IVR Logs
 
 responsible_for:
   - queue_logic
   - worker_selection
-  - skill_evaluation
   - destination_selection
-
-outputs:
-  - X-DispatchDest
 
 not_responsible_for:
   - sip_routing

@@ -1,8 +1,9 @@
-scenario: Live Monitoring
+id: SCN-005
+type: scenario
+name: Live Monitoring
 
 identifier:
-  from_name: BargeIn
+  from_display_name: BargeIn
 
-common_failures:
+known_failures:
   - teams_blocks_anonymous_calls
-  - incorrect_from_name

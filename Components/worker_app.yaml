@@ -1,7 +1,9 @@
-component: Worker App
+id: CMP-006
+type: component
+name: Worker App
 
-special_behaviors:
+special_behavior:
 
   live_monitoring:
-    auto_answer:
-      from_name: BargeIn
+    auto_answer_when:
+      from_display_name: BargeIn

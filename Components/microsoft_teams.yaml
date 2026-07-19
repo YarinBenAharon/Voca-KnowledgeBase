@@ -1,4 +1,6 @@
-component: Microsoft Teams
+id: CMP-005
+type: component
+name: Microsoft Teams
 
 responsible_for:
   - user_policies

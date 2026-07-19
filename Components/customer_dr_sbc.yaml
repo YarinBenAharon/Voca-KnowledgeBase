@@ -1,6 +1,7 @@
-component: Customer DR SBC
+id: CMP-004
+type: component
+name: Customer DR SBC
 
 responsible_for:
   - teams_connectivity
   - provider_connectivity
-  - outbound_routing

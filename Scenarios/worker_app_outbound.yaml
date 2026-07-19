@@ -1,9 +1,8 @@
-scenario: Worker App Outbound
+id: SCN-006
+type: scenario
+name: Worker App Outbound
 
 components_not_used:
   - voca_sbc
   - voca_ivr
   - freeswitch
-
-caller_identity:
-  agent_did

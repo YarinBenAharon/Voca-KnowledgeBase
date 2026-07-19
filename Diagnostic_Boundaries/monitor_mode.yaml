@@ -1,8 +1,9 @@
+id: BND-002
+type: boundary
+name: Monitor Mode
+
 question:
   Listen Whisper or BargeIn?
 
-can_be_answered_from_sbc:
+answerable_from_sbc:
   false
-
-investigate:
-  Application Logs

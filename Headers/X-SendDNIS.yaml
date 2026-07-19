@@ -1,7 +1,6 @@
-header: X-SendDNIS
+id: HDR-001
+type: header
+name: X-SendDNIS
 
 purpose:
-  Preserve caller identity
-
-value:
-  1
+  Control caller identity

@@ -1,4 +1,6 @@
-header: X-DispatchDest
+id: HDR-002
+type: header
+name: X-DispatchDest
 
 purpose:
-  Tell FreeSWITCH where to dial
+  Dispatch destination

@@ -1,7 +1,9 @@
-component: Voca SBC
+id: CMP-003
+type: component
+name: Voca SBC
 
 responsible_for:
-  - sip_transport
   - sip_routing
-  - refer_handling
+  - sip_transport
   - message_manipulation
+  - refer_handling

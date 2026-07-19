@@ -1,10 +1,9 @@
-scenario: Blind Transfer
+id: SCN-001
+type: scenario
+name: Blind Transfer
 
-business_goal:
-  Transfer caller without consultation.
-
-patterns:
+sip_patterns:
   - REFER
 
-success_indicators:
+success:
   - NOTIFY SIP/2.0 200 OK

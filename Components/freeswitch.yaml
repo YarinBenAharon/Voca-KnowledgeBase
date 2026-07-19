@@ -1,4 +1,6 @@
-component: FreeSWITCH
+id: CMP-002
+type: component
+name: FreeSWITCH
 
 responsible_for:
   - outbound_dialing
@@ -9,4 +11,3 @@ inputs:
 
 not_responsible_for:
   - worker_selection
-  - queue_decisions

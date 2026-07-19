@@ -1,9 +1,9 @@
-issue:
+id:
+type: issue
+name:
 
 symptom:
 
 root_cause:
-
-evidence:
 
 resolution:

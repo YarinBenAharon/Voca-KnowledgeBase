@@ -1,4 +1,6 @@
-header: X-Voca-CallID
+id: HDR-004
+type: header
+name: X-Voca-CallID
 
 purpose:
-  Call correlation
+  Correlation identifier

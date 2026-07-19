@@ -1,0 +1,190 @@
+[
+  {
+    "file": "Architecture\\platform_overview.yaml",
+    "content": "id: ARC-001\ntype: architecture\nname: Platform Overview\n\nmetadata:\n  product: Voca\n  category: architecture\n  confidence: 1.0\n\ncomponents:\n  - customer_dr_sbc\n  - voca_sbc\n  - voca_ivr\n  - freeswitch\n  - worker_app\n  - microsoft_teams\n"
+  },
+  {
+    "file": "Architecture\\responsibility_matrix.yaml",
+    "content": "id: ARC-002\ntype: architecture\nname: Responsibility Matrix\n\nownership:\n\n  voca_ivr:\n    responsible_for:\n      - queue_logic\n      - worker_selection\n      - skill_evaluation\n\n  freeswitch:\n    responsible_for:\n      - outbound_dialing\n      - call_execution\n\n  voca_sbc:\n    responsible_for:\n      - sip_transport\n      - sip_routing\n      - refer_processing\n\n  customer_dr_sbc:\n    responsible_for:\n      - teams_routing\n      - provider_routing\n"
+  },
+  {
+    "file": "Components\\customer_dr_sbc.yaml",
+    "content": "id: CMP-004\ntype: component\nname: Customer DR SBC\n\nresponsible_for:\n  - teams_connectivity\n  - provider_connectivity\n"
+  },
+  {
+    "file": "Components\\freeswitch.yaml",
+    "content": "id: CMP-002\ntype: component\nname: FreeSWITCH\n\nresponsible_for:\n  - outbound_dialing\n  - call_execution\n\ninputs:\n  - X-DispatchDest\n\nnot_responsible_for:\n  - worker_selection\n"
+  },
+  {
+    "file": "Components\\microsoft_teams.yaml",
+    "content": "id: CMP-005\ntype: component\nname: Microsoft Teams\n\nresponsible_for:\n  - user_policies\n  - call_permissions\n  - forwarding_rules\n"
+  },
+  {
+    "file": "Components\\voca_ivr.yaml",
+    "content": "id: CMP-001\ntype: component\nname: Voca IVR\n\nsource_of_truth:\n  - IVR Logs\n\nresponsible_for:\n  - queue_logic\n  - worker_selection\n  - destination_selection\n\nnot_responsible_for:\n  - sip_routing\n  - teams_connectivity\n"
+  },
+  {
+    "file": "Components\\voca_sbc.yaml",
+    "content": "id: CMP-003\ntype: component\nname: Voca SBC\n\nresponsible_for:\n  - sip_routing\n  - sip_transport\n  - message_manipulation\n  - refer_handling\n"
+  },
+  {
+    "file": "Components\\worker_app.yaml",
+    "content": "id: CMP-006\ntype: component\nname: Worker App\n\nspecial_behavior:\n\n  live_monitoring:\n    auto_answer_when:\n      from_display_name: BargeIn\n"
+  },
+  {
+    "file": "Diagnostic_Boundaries\\monitor_mode.yaml",
+    "content": "id: BND-002\ntype: boundary\nname: Monitor Mode\n\nquestion:\n  Listen Whisper or BargeIn?\n\nanswerable_from_sbc:\n  false\n"
+  },
+  {
+    "file": "Diagnostic_Boundaries\\teams_blocked_call.yaml",
+    "content": "question:\n  Call never reached SBC\n\ncan_be_answered_from_sbc:\n  false\n\ninvestigate:\n  Microsoft Teams\n"
+  },
+  {
+    "file": "Diagnostic_Boundaries\\worker_selection.yaml",
+    "content": "id: BND-001\ntype: boundary\nname: Worker Selection\n\nquestion:\n  Why was Worker A selected?\n\nanswerable_from_sbc:\n  false\n\ninvestigate:\n  IVR Logs\n"
+  },
+  {
+    "file": "Escalation_Guides\\teams_blocked_call.yaml",
+    "content": "id: ESC-002\ntype: escalation\nname: Teams Blocked Call\n\nescalate_to:\n  Teams Administrator\n\nreason:\n  Call never reached SBC\n"
+  },
+  {
+    "file": "Escalation_Guides\\worker_selection.yaml",
+    "content": "id: ESC-001\ntype: escalation\nname: Worker Selection\n\nescalate_to:\n  IVR Team\n\nreason:\n  Worker selection occurs inside IVR\n"
+  },
+  {
+    "file": "Examples\\call_on_behalf_example.yaml",
+    "content": "scenario:\n  Call On Behalf Of Queue\n\nknown_good:\n\n  request_uri:\n    destination+queue\n\n  result:\n    queue_number_presented\n"
+  },
+  {
+    "file": "Examples\\live_monitoring_example.yaml",
+    "content": "scenario: Live Monitoring\n\nknown_good:\n  from_name: BargeIn\n  outcome: auto_answer\n"
+  },
+  {
+    "file": "Headers\\X-DispatchDest.yaml",
+    "content": "id: HDR-002\ntype: header\nname: X-DispatchDest\n\npurpose:\n  Dispatch destination\n"
+  },
+  {
+    "file": "Headers\\X-MS-RoutingPolicies.yaml",
+    "content": "id: HDR-003\ntype: header\nname: X-MS-RoutingPolicies\n\npurpose:\n  Disable Teams forwarding\n"
+  },
+  {
+    "file": "Headers\\X-SendDNIS.yaml",
+    "content": "id: HDR-001\ntype: header\nname: X-SendDNIS\n\npurpose:\n  Control caller identity\n"
+  },
+  {
+    "file": "Headers\\X-Voca-CallID.yaml",
+    "content": "id: HDR-004\ntype: header\nname: X-Voca-CallID\n\npurpose:\n  Correlation identifier\n"
+  },
+  {
+    "file": "Investigation_Trees\\live_monitoring.yaml",
+    "content": "symptom:\n  Live Monitoring Failed\n\nquestion:\n  Invite Generated\n\nyes:\n  question:\n    From Name BargeIn\n\n  yes:\n    investigate:\n      Teams Policy\n\n  no:\n    root_cause:\n      Incorrect Display Name\n\nno:\n  investigate:\n    FreeSWITCH\n"
+  },
+  {
+    "file": "Investigation_Trees\\queue_call.yaml",
+    "content": "symptom:\n  Agent Did Not Receive Queue Call\n\nquestion:\n  Dispatch Created\n\nyes:\n  question:\n    FreeSWITCH Dialed\n\n  yes:\n    investigate:\n      DR SBC\n\n  no:\n    investigate:\n      FreeSWITCH\n\nno:\n  investigate:\n    IVR\n"
+  },
+  {
+    "file": "Investigation_Trees\\queue_flow.yaml",
+    "content": "id: TREE-001\ntype: tree\nname: Queue Investigation\n\nstart:\n  dispatch_created\n\nyes:\n  freeswitch_created_call\n\nno:\n  investigate_ivr\n"
+  },
+  {
+    "file": "Known_Issues\\call_on_behalf_route_missing.yaml",
+    "content": "issue: Call On Behalf Of Queue Fails\n\npossible_causes:\n  - Teams route missing\n  - SBC manipulation missing\n"
+  },
+  {
+    "file": "Known_Issues\\live_monitoring_not_answered.yaml",
+    "content": "id: ISS-001\ntype: issue\nname: Live Monitoring Not Answered\n\nroot_cause:\n  Teams anonymous call blocking\n"
+  },
+  {
+    "file": "Known_Issues\\queue_call_voicemail.yaml",
+    "content": "issue: Queue Call Reached Voicemail\n\nroot_cause:\n  Missing X-MS-RoutingPolicies\n\nresolution:\n  Verify SIP manipulation\n"
+  },
+  {
+    "file": "Known_Issues\\queue_voicemail.yaml",
+    "content": "id: ISS-002\ntype: issue\nname: Queue Call Voicemail\n\nroot_cause:\n  Missing X-MS-RoutingPolicies\n"
+  },
+  {
+    "file": "Scenarios\\attended_transfer.yaml",
+    "content": "id: SCN-002\ntype: scenario\nname: Attended Transfer\n\nsip_patterns:\n  - REFER\n  - Replaces\n  - reINVITE\n\nheaders:\n  - X-SendDNIS\n"
+  },
+  {
+    "file": "Scenarios\\basic_queue.yaml",
+    "content": "id: SCN-003\ntype: scenario\nname: Basic Queue\n\nheaders:\n  - X-DispatchDest\n  - X-SendDNIS\n  - X-MS-RoutingPolicies\n"
+  },
+  {
+    "file": "Scenarios\\blind_transfer.yaml",
+    "content": "id: SCN-001\ntype: scenario\nname: Blind Transfer\n\nsip_patterns:\n  - REFER\n\nsuccess:\n  - NOTIFY SIP/2.0 200 OK\n"
+  },
+  {
+    "file": "Scenarios\\call_on_behalf_of_queue.yaml",
+    "content": "id: SCN-007\ntype: scenario\nname: Call On Behalf Of Queue\n\nrequirements:\n  - teams_route\n  - sbc_manipulation\n\ncaller_identity:\n  queue_number\n"
+  },
+  {
+    "file": "Scenarios\\live_monitoring.yaml",
+    "content": "id: SCN-005\ntype: scenario\nname: Live Monitoring\n\nidentifier:\n  from_display_name: BargeIn\n\nknown_failures:\n  - teams_blocks_anonymous_calls\n"
+  },
+  {
+    "file": "Scenarios\\skill_queue.yaml",
+    "content": "id: SCN-004\ntype: scenario\nname: Skill Queue\n\nsame_as:\n  - SCN-003\n\ndifference:\n  worker_selected_by_skill_logic\n"
+  },
+  {
+    "file": "Scenarios\\worker_app_outbound.yaml",
+    "content": "id: SCN-006\ntype: scenario\nname: Worker App Outbound\n\ncomponents_not_used:\n  - voca_sbc\n  - voca_ivr\n  - freeswitch\n"
+  },
+  {
+    "file": "SIP_Patterns\\bargein.yaml",
+    "content": "pattern: BargeIn\n\nmeaning:\n  Live Monitoring\n"
+  },
+  {
+    "file": "SIP_Patterns\\queue_dispatch.yaml",
+    "content": "pattern: X-DispatchDest\n\nmeaning:\n  Queue Dispatch\n"
+  },
+  {
+    "file": "SIP_Patterns\\refer.yaml",
+    "content": "pattern: REFER\n\nmeaning:\n  Blind Transfer\n"
+  },
+  {
+    "file": "SIP_Patterns\\refer_replaces.yaml",
+    "content": "pattern: REFER + Replaces\n\nmeaning:\n  Attended Transfer\n"
+  },
+  {
+    "file": "Source_Of_Truth\\source_of_truth.yaml",
+    "content": "worker_selection:\n  source: IVR Logs\n\nqueue_dispatch:\n  source: IVR Logs\n\ntransfer_completion:\n  source: SBC Logs\n\nteams_blocking:\n  source: Teams Admin Center\n\nlive_monitor_mode:\n  source: Application Logs\n"
+  },
+  {
+    "file": "Templates\\issue_template.yaml",
+    "content": "id:\ntype: issue\nname:\n\nsymptom:\n\nroot_cause:\n\nresolution:\n"
+  },
+  {
+    "file": "Templates\\playbook_template.yaml",
+    "content": "playbook:\n\nsymptom:\n\nsteps:\n\nescalation:\n\nexpected_result:\n"
+  },
+  {
+    "file": "Templates\\scenario_template.yaml",
+    "content": "id:\ntype: scenario\nname:\n\nbusiness_goal:\n\nheaders:\n\nsip_patterns:\n\nsuccess_indicators:\n\ncommon_failures:\n"
+  },
+  {
+    "file": "Troubleshooting_Playbooks\\agent_did_not_receive_queue_call.yaml",
+    "content": "playbook:\n  Agent Did Not Receive Queue Call\n\nsteps:\n  - verify_customer_call_arrived\n  - verify_ivr_processing\n  - verify_dispatch_header\n  - verify_freeswitch_call\n  - verify_dr_sbc_invite\n  - verify_teams_invite\n"
+  },
+  {
+    "file": "Troubleshooting_Playbooks\\live_monitoring_failed.yaml",
+    "content": "id: PBK-002\ntype: playbook\nname: Live Monitoring Failed\n\nsteps:\n  - verify_invite\n  - verify_bargein\n  - verify_teams_policy\n"
+  },
+  {
+    "file": "Troubleshooting_Playbooks\\queue_call_failed.yaml",
+    "content": "id: PBK-001\ntype: playbook\nname: Queue Call Failed\n\nsteps:\n  - verify_dispatch\n  - verify_freeswitch\n  - verify_dr_sbc\n  - verify_teams\n"
+  },
+  {
+    "file": "Troubleshooting_Rules\\live_monitoring_failure.yaml",
+    "content": "rule:\n  Live Monitoring Auto Answer Failure\n\ncondition:\n  From Name != BargeIn\n\nconclusion:\n  Worker App will not auto answer\n\nconfidence:\n  95\n"
+  },
+  {
+    "file": "Troubleshooting_Rules\\no_sbc_logs.yaml",
+    "content": "id: RUL-002\ntype: rule\nname: No SBC Logs\n\nconclusion:\n  Investigate Microsoft Teams\n\nconfidence:\n  95\n"
+  },
+  {
+    "file": "Troubleshooting_Rules\\transfer_success.yaml",
+    "content": "id: RUL-001\ntype: rule\nname: Transfer Success\n\nconditions:\n  - REFER\n  - NOTIFY SIP/2.0 200 OK\n\nconfidence:\n  98\n"
+  }
+]

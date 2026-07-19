@@ -1,0 +1,9 @@
+id: ESC-002
+type: escalation
+name: Teams Blocked Call
+
+escalate_to:
+  Teams Administrator
+
+reason:
+  Call never reached SBC

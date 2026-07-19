@@ -1,0 +1,9 @@
+id: ESC-001
+type: escalation
+name: Worker Selection
+
+escalate_to:
+  IVR Team
+
+reason:
+  Worker selection occurs inside IVR

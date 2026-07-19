@@ -1,6 +1,9 @@
-scenario: Skill Queue
+id: SCN-004
+type: scenario
+name: Skill Queue
 
-same_as_basic_queue: true
+same_as:
+  - SCN-003
 
 difference:
   worker_selected_by_skill_logic

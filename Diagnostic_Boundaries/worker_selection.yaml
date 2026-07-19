@@ -1,7 +1,11 @@
+id: BND-001
+type: boundary
+name: Worker Selection
+
 question:
   Why was Worker A selected?
 
-can_be_answered_from_sbc:
+answerable_from_sbc:
   false
 
 investigate:

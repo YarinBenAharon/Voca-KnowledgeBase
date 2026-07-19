@@ -1,8 +1,9 @@
-rule:
-  Transfer Success
+id: RUL-001
+type: rule
+name: Transfer Success
 
 conditions:
-  - REFER present
+  - REFER
   - NOTIFY SIP/2.0 200 OK
 
 confidence:

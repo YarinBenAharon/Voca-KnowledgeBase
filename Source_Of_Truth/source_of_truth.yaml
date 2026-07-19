@@ -1,0 +1,14 @@
+worker_selection:
+  source: IVR Logs
+
+queue_dispatch:
+  source: IVR Logs
+
+transfer_completion:
+  source: SBC Logs
+
+teams_blocking:
+  source: Teams Admin Center
+
+live_monitor_mode:
+  source: Application Logs

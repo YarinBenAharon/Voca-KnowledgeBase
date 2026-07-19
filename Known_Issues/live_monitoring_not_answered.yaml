@@ -1,7 +1,6 @@
-issue: Live Monitoring Not Answered
+id: ISS-001
+type: issue
+name: Live Monitoring Not Answered
 
 root_cause:
-  Teams anonymous calls blocked
-
-resolution:
-  Disable anonymous call blocking
+  Teams anonymous call blocking

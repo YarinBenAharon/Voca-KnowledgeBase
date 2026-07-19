@@ -1,5 +1,6 @@
 from pathlib import Path
 import textwrap
+import json
 
 ROOT = Path(".")
 
@@ -16,6 +17,11 @@ folders = [
     "Investigation_Trees",
     "Examples",
     "Templates",
+    "Escalation_Guides",
+    "Source_Of_Truth",
+    "Schemas",
+    "Scripts",
+    "Exports",
 ]
 
 for folder in folders:
@@ -28,28 +34,29 @@ files = {
 # ====================================================
 
 "Architecture/platform_overview.yaml": """
-platform:
+id: ARC-001
+type: architecture
+name: Platform Overview
 
-  customer_dr_sbc:
-    purpose: Customer Edge SBC
+metadata:
+  product: Voca
+  category: architecture
+  confidence: 1.0
 
-  voca_sbc:
-    purpose: SIP Signaling Bridge
-
-  voca_ivr:
-    purpose: Business Logic Engine
-
-  freeswitch:
-    purpose: Call Execution Engine
-
-  worker_app:
-    purpose: Agent Interface
-
-  microsoft_teams:
-    purpose: UC Platform
+components:
+  - customer_dr_sbc
+  - voca_sbc
+  - voca_ivr
+  - freeswitch
+  - worker_app
+  - microsoft_teams
 """,
 
 "Architecture/responsibility_matrix.yaml": """
+id: ARC-002
+type: architecture
+name: Responsibility Matrix
+
 ownership:
 
   voca_ivr:
@@ -61,7 +68,7 @@ ownership:
   freeswitch:
     responsible_for:
       - outbound_dialing
-      - bridge_creation
+      - call_execution
 
   voca_sbc:
     responsible_for:
@@ -71,14 +78,8 @@ ownership:
 
   customer_dr_sbc:
     responsible_for:
-      - teams_connectivity
-      - provider_connectivity
-
-  microsoft_teams:
-    responsible_for:
-      - user_policies
-      - forwarding_rules
-      - permissions
+      - teams_routing
+      - provider_routing
 """,
 
 # ====================================================
@@ -86,16 +87,17 @@ ownership:
 # ====================================================
 
 "Components/voca_ivr.yaml": """
-component: Voca IVR
+id: CMP-001
+type: component
+name: Voca IVR
+
+source_of_truth:
+  - IVR Logs
 
 responsible_for:
   - queue_logic
   - worker_selection
-  - skill_evaluation
   - destination_selection
-
-outputs:
-  - X-DispatchDest
 
 not_responsible_for:
   - sip_routing
@@ -103,7 +105,9 @@ not_responsible_for:
 """,
 
 "Components/freeswitch.yaml": """
-component: FreeSWITCH
+id: CMP-002
+type: component
+name: FreeSWITCH
 
 responsible_for:
   - outbound_dialing
@@ -114,30 +118,34 @@ inputs:
 
 not_responsible_for:
   - worker_selection
-  - queue_decisions
 """,
 
 "Components/voca_sbc.yaml": """
-component: Voca SBC
+id: CMP-003
+type: component
+name: Voca SBC
 
 responsible_for:
-  - sip_transport
   - sip_routing
-  - refer_handling
+  - sip_transport
   - message_manipulation
+  - refer_handling
 """,
 
 "Components/customer_dr_sbc.yaml": """
-component: Customer DR SBC
+id: CMP-004
+type: component
+name: Customer DR SBC
 
 responsible_for:
   - teams_connectivity
   - provider_connectivity
-  - outbound_routing
 """,
 
 "Components/microsoft_teams.yaml": """
-component: Microsoft Teams
+id: CMP-005
+type: component
+name: Microsoft Teams
 
 responsible_for:
   - user_policies
@@ -146,13 +154,15 @@ responsible_for:
 """,
 
 "Components/worker_app.yaml": """
-component: Worker App
+id: CMP-006
+type: component
+name: Worker App
 
-special_behaviors:
+special_behavior:
 
   live_monitoring:
-    auto_answer:
-      from_name: BargeIn
+    auto_answer_when:
+      from_display_name: BargeIn
 """,
 
 # ====================================================
@@ -160,127 +170,88 @@ special_behaviors:
 # ====================================================
 
 "Scenarios/blind_transfer.yaml": """
-scenario: Blind Transfer
+id: SCN-001
+type: scenario
+name: Blind Transfer
 
-business_goal:
-  Transfer caller without consultation.
-
-patterns:
+sip_patterns:
   - REFER
 
-success_indicators:
+success:
   - NOTIFY SIP/2.0 200 OK
 """,
 
 "Scenarios/attended_transfer.yaml": """
-scenario: Attended Transfer
+id: SCN-002
+type: scenario
+name: Attended Transfer
 
-business_goal:
-  Transfer caller after consultation.
-
-patterns:
-  - reINVITE
+sip_patterns:
   - REFER
   - Replaces
+  - reINVITE
 
 headers:
   - X-SendDNIS
-
-success_indicators:
-  - REFER with Replaces
-  - NOTIFY SIP/2.0 200 OK
 """,
 
 "Scenarios/basic_queue.yaml": """
-scenario: Basic Queue
+id: SCN-003
+type: scenario
+name: Basic Queue
 
 headers:
   - X-DispatchDest
   - X-SendDNIS
   - X-MS-RoutingPolicies
-
-call_legs:
-  - customer_to_voca
-  - voca_to_ivr
-  - ivr_to_freeswitch
-  - freeswitch_to_destination
 """,
 
 "Scenarios/skill_queue.yaml": """
-scenario: Skill Queue
+id: SCN-004
+type: scenario
+name: Skill Queue
 
-same_as_basic_queue: true
+same_as:
+  - SCN-003
 
 difference:
   worker_selected_by_skill_logic
 """,
 
 "Scenarios/live_monitoring.yaml": """
-scenario: Live Monitoring
+id: SCN-005
+type: scenario
+name: Live Monitoring
 
 identifier:
-  from_name: BargeIn
+  from_display_name: BargeIn
 
-common_failures:
+known_failures:
   - teams_blocks_anonymous_calls
-  - incorrect_from_name
 """,
 
 "Scenarios/worker_app_outbound.yaml": """
-scenario: Worker App Outbound
+id: SCN-006
+type: scenario
+name: Worker App Outbound
 
 components_not_used:
   - voca_sbc
   - voca_ivr
   - freeswitch
-
-caller_identity:
-  agent_did
 """,
 
 "Scenarios/call_on_behalf_of_queue.yaml": """
-scenario: Call On Behalf Of Queue
-
-caller_identity:
-  queue_did
+id: SCN-007
+type: scenario
+name: Call On Behalf Of Queue
 
 requirements:
   - teams_route
-  - sbc_manipulation_1
-  - sbc_manipulation_2
-  - sbc_manipulation_3
-""",
+  - sbc_manipulation
 
-# ====================================================
-# SIP PATTERNS
-# ====================================================
-
-"SIP_Patterns/refer.yaml": """
-pattern: REFER
-
-meaning:
-  Blind Transfer
-""",
-
-"SIP_Patterns/refer_replaces.yaml": """
-pattern: REFER + Replaces
-
-meaning:
-  Attended Transfer
-""",
-
-"SIP_Patterns/queue_dispatch.yaml": """
-pattern: X-DispatchDest
-
-meaning:
-  Queue Dispatch
-""",
-
-"SIP_Patterns/bargein.yaml": """
-pattern: BargeIn
-
-meaning:
-  Live Monitoring
+caller_identity:
+  queue_number
 """,
 
 # ====================================================
@@ -288,77 +259,76 @@ meaning:
 # ====================================================
 
 "Headers/X-SendDNIS.yaml": """
-header: X-SendDNIS
+id: HDR-001
+type: header
+name: X-SendDNIS
 
 purpose:
-  Preserve caller identity
-
-value:
-  1
+  Control caller identity
 """,
 
 "Headers/X-DispatchDest.yaml": """
-header: X-DispatchDest
+id: HDR-002
+type: header
+name: X-DispatchDest
 
 purpose:
-  Tell FreeSWITCH where to dial
+  Dispatch destination
 """,
 
 "Headers/X-MS-RoutingPolicies.yaml": """
-header: X-MS-RoutingPolicies
+id: HDR-003
+type: header
+name: X-MS-RoutingPolicies
 
 purpose:
   Disable Teams forwarding
 """,
 
 "Headers/X-Voca-CallID.yaml": """
-header: X-Voca-CallID
+id: HDR-004
+type: header
+name: X-Voca-CallID
 
 purpose:
-  Call correlation
+  Correlation identifier
 """,
 
 # ====================================================
-# KNOWN ISSUES
+# ISSUES
 # ====================================================
 
 "Known_Issues/live_monitoring_not_answered.yaml": """
-issue: Live Monitoring Not Answered
+id: ISS-001
+type: issue
+name: Live Monitoring Not Answered
 
 root_cause:
-  Teams anonymous calls blocked
-
-resolution:
-  Disable anonymous call blocking
+  Teams anonymous call blocking
 """,
 
-"Known_Issues/queue_call_voicemail.yaml": """
-issue: Queue Call Reached Voicemail
+"Known_Issues/queue_voicemail.yaml": """
+id: ISS-002
+type: issue
+name: Queue Call Voicemail
 
 root_cause:
   Missing X-MS-RoutingPolicies
-
-resolution:
-  Verify SIP manipulation
-""",
-
-"Known_Issues/call_on_behalf_route_missing.yaml": """
-issue: Call On Behalf Of Queue Fails
-
-possible_causes:
-  - Teams route missing
-  - SBC manipulation missing
 """,
 
 # ====================================================
-# DIAGNOSTIC BOUNDARIES
+# BOUNDARIES
 # ====================================================
 
 "Diagnostic_Boundaries/worker_selection.yaml": """
+id: BND-001
+type: boundary
+name: Worker Selection
+
 question:
   Why was Worker A selected?
 
-can_be_answered_from_sbc:
+answerable_from_sbc:
   false
 
 investigate:
@@ -366,66 +336,41 @@ investigate:
 """,
 
 "Diagnostic_Boundaries/monitor_mode.yaml": """
+id: BND-002
+type: boundary
+name: Monitor Mode
+
 question:
   Listen Whisper or BargeIn?
 
-can_be_answered_from_sbc:
+answerable_from_sbc:
   false
-
-investigate:
-  Application Logs
-""",
-
-"Diagnostic_Boundaries/teams_blocked_call.yaml": """
-question:
-  Call never reached SBC
-
-can_be_answered_from_sbc:
-  false
-
-investigate:
-  Microsoft Teams
 """,
 
 # ====================================================
-# TROUBLESHOOTING RULES
+# RULES
 # ====================================================
 
 "Troubleshooting_Rules/transfer_success.yaml": """
-rule:
-  Transfer Success
+id: RUL-001
+type: rule
+name: Transfer Success
 
 conditions:
-  - REFER present
+  - REFER
   - NOTIFY SIP/2.0 200 OK
 
 confidence:
   98
 """,
 
-"Troubleshooting_Rules/live_monitoring_failure.yaml": """
-rule:
-  Live Monitoring Auto Answer Failure
-
-condition:
-  From Name != BargeIn
-
-conclusion:
-  Worker App will not auto answer
-
-confidence:
-  95
-""",
-
 "Troubleshooting_Rules/no_sbc_logs.yaml": """
-rule:
-  No SBC Logs
-
-condition:
-  no_invite_found
+id: RUL-002
+type: rule
+name: No SBC Logs
 
 conclusion:
-  Investigate Teams
+  Investigate Microsoft Teams
 
 confidence:
   95
@@ -435,80 +380,95 @@ confidence:
 # PLAYBOOKS
 # ====================================================
 
-"Troubleshooting_Playbooks/agent_did_not_receive_queue_call.yaml": """
-playbook:
-  Agent Did Not Receive Queue Call
+"Troubleshooting_Playbooks/queue_call_failed.yaml": """
+id: PBK-001
+type: playbook
+name: Queue Call Failed
 
 steps:
-  - verify_customer_call_arrived
-  - verify_ivr_processing
-  - verify_dispatch_header
-  - verify_freeswitch_call
-  - verify_dr_sbc_invite
-  - verify_teams_invite
+  - verify_dispatch
+  - verify_freeswitch
+  - verify_dr_sbc
+  - verify_teams
 """,
 
 "Troubleshooting_Playbooks/live_monitoring_failed.yaml": """
-playbook:
-  Live Monitoring Failed
+id: PBK-002
+type: playbook
+name: Live Monitoring Failed
 
 steps:
-  - verify_invite_generated
-  - verify_bargein_name
+  - verify_invite
+  - verify_bargein
   - verify_teams_policy
-  - verify_auto_answer
 """,
 
 # ====================================================
-# INVESTIGATION TREES
+# TREES
 # ====================================================
 
-"Investigation_Trees/live_monitoring.yaml": """
-symptom:
-  Live Monitoring Failed
+"Investigation_Trees/queue_flow.yaml": """
+id: TREE-001
+type: tree
+name: Queue Investigation
 
-question:
-  Invite Generated
+start:
+  dispatch_created
 
 yes:
-  question:
-    From Name BargeIn
-
-  yes:
-    investigate:
-      Teams Policy
-
-  no:
-    root_cause:
-      Incorrect Display Name
+  freeswitch_created_call
 
 no:
-  investigate:
-    FreeSWITCH
+  investigate_ivr
 """,
 
-"Investigation_Trees/queue_call.yaml": """
-symptom:
-  Agent Did Not Receive Queue Call
+# ====================================================
+# ESCALATION
+# ====================================================
 
-question:
-  Dispatch Created
+"Escalation_Guides/worker_selection.yaml": """
+id: ESC-001
+type: escalation
+name: Worker Selection
 
-yes:
-  question:
-    FreeSWITCH Dialed
+escalate_to:
+  IVR Team
 
-  yes:
-    investigate:
-      DR SBC
+reason:
+  Worker selection occurs inside IVR
+""",
 
-  no:
-    investigate:
-      FreeSWITCH
+"Escalation_Guides/teams_blocked_call.yaml": """
+id: ESC-002
+type: escalation
+name: Teams Blocked Call
 
-no:
-  investigate:
-    IVR
+escalate_to:
+  Teams Administrator
+
+reason:
+  Call never reached SBC
+""",
+
+# ====================================================
+# SOURCE OF TRUTH
+# ====================================================
+
+"Source_Of_Truth/source_of_truth.yaml": """
+worker_selection:
+  source: IVR Logs
+
+queue_dispatch:
+  source: IVR Logs
+
+transfer_completion:
+  source: SBC Logs
+
+teams_blocking:
+  source: Teams Admin Center
+
+live_monitor_mode:
+  source: Application Logs
 """,
 
 # ====================================================
@@ -516,29 +476,11 @@ no:
 # ====================================================
 
 "Examples/live_monitoring_example.yaml": """
-scenario:
-  Live Monitoring
+scenario: Live Monitoring
 
 known_good:
-
-  from_name:
-    BargeIn
-
-  result:
-    auto_answer
-""",
-
-"Examples/call_on_behalf_example.yaml": """
-scenario:
-  Call On Behalf Of Queue
-
-known_good:
-
-  request_uri:
-    destination+queue
-
-  result:
-    queue_number_presented
+  from_name: BargeIn
+  outcome: auto_answer
 """,
 
 # ====================================================
@@ -546,11 +488,11 @@ known_good:
 # ====================================================
 
 "Templates/scenario_template.yaml": """
-scenario:
+id:
+type: scenario
+name:
 
 business_goal:
-
-components:
 
 headers:
 
@@ -562,51 +504,17 @@ common_failures:
 """,
 
 "Templates/issue_template.yaml": """
-issue:
+id:
+type: issue
+name:
 
 symptom:
 
 root_cause:
 
-evidence:
-
 resolution:
 """,
 
-"Templates/playbook_template.yaml": """
-playbook:
-
-symptom:
-
-steps:
-
-escalation:
-
-expected_result:
-""",
-
-"README.md": """
-# Voca Knowledge Base
-
-KB v2
-
-Contents:
-
-- Architecture
-- Components
-- Scenarios
-- SIP Patterns
-- Headers
-- Known Issues
-- Diagnostic Boundaries
-- Troubleshooting Rules
-- Playbooks
-- Investigation Trees
-- Examples
-- Templates
-
-Designed for Azure AI Search and Azure AI Foundry.
-"""
 }
 
 for path, content in files.items():
@@ -616,5 +524,92 @@ for path, content in files.items():
     with open(target, "w", encoding="utf-8") as f:
         f.write(textwrap.dedent(content).strip() + "\n")
 
-print("✅ Voca Knowledge Base V2 generated successfully")
-print(f"✅ Generated {len(files)} files")
+# ====================================================
+# AZURE SEARCH SCHEMA
+# ====================================================
+
+azure_schema = {
+    "name": "voca-kb",
+    "fields": [
+        {
+            "name": "id",
+            "type": "Edm.String",
+            "key": True
+        },
+        {
+            "name": "type",
+            "type": "Edm.String",
+            "searchable": True
+        },
+        {
+            "name": "name",
+            "type": "Edm.String",
+            "searchable": True
+        },
+        {
+            "name": "content",
+            "type": "Edm.String",
+            "searchable": True
+        }
+    ]
+}
+
+with open("Schemas/azure_search_schema.json", "w") as f:
+    json.dump(azure_schema, f, indent=2)
+
+# ====================================================
+# VALIDATOR
+# ====================================================
+
+validator = '''
+from pathlib import Path
+
+required = ["id", "type", "name"]
+
+for file in Path(".").rglob("*.yaml"):
+    text = file.read_text(encoding="utf-8")
+
+    missing = [
+        field for field in required
+        if field not in text and "template" not in str(file).lower()
+    ]
+
+    if missing:
+        print(f"[ERROR] {file} missing {missing}")
+
+print("Validation complete")
+'''
+
+with open("Scripts/validate_kb.py", "w") as f:
+    f.write(textwrap.dedent(validator))
+
+# ====================================================
+# EXPORTER
+# ====================================================
+
+exporter = '''
+from pathlib import Path
+import json
+
+documents = []
+
+for file in Path(".").rglob("*.yaml"):
+    documents.append({
+        "file": str(file),
+        "content": file.read_text(encoding="utf-8")
+    })
+
+with open("Exports/kb_export.json", "w") as f:
+    json.dump(documents, f, indent=2)
+
+print("Export complete")
+'''
+
+with open("Scripts/export_json.py", "w") as f:
+    f.write(textwrap.dedent(exporter))
+
+print("✅ KB V3 generated successfully")
+print(f"✅ Created {len(files)} KB documents")
+print("✅ Azure schema generated")
+print("✅ Validator generated")
+print("✅ Exporter generated")

@@ -1,0 +1,9 @@
+id: PBK-001
+type: playbook
+name: Queue Call Failed
+
+steps:
+  - verify_dispatch
+  - verify_freeswitch
+  - verify_dr_sbc
+  - verify_teams

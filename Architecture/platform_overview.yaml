@@ -1,19 +1,16 @@
-platform:
+id: ARC-001
+type: architecture
+name: Platform Overview
 
-  customer_dr_sbc:
-    purpose: Customer Edge SBC
+metadata:
+  product: Voca
+  category: architecture
+  confidence: 1.0
 
-  voca_sbc:
-    purpose: SIP Signaling Bridge
-
-  voca_ivr:
-    purpose: Business Logic Engine
-
-  freeswitch:
-    purpose: Call Execution Engine
-
-  worker_app:
-    purpose: Agent Interface
-
-  microsoft_teams:
-    purpose: UC Platform
+components:
+  - customer_dr_sbc
+  - voca_sbc
+  - voca_ivr
+  - freeswitch
+  - worker_app
+  - microsoft_teams

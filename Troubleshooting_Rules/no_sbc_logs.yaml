@@ -1,11 +1,9 @@
-rule:
-  No SBC Logs
-
-condition:
-  no_invite_found
+id: RUL-002
+type: rule
+name: No SBC Logs
 
 conclusion:
-  Investigate Teams
+  Investigate Microsoft Teams
 
 confidence:
   95

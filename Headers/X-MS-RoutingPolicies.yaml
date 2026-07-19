@@ -1,4 +1,6 @@
-header: X-MS-RoutingPolicies
+id: HDR-003
+type: header
+name: X-MS-RoutingPolicies
 
 purpose:
   Disable Teams forwarding

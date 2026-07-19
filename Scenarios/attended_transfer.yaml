@@ -1,16 +1,11 @@
-scenario: Attended Transfer
+id: SCN-002
+type: scenario
+name: Attended Transfer
 
-business_goal:
-  Transfer caller after consultation.
-
-patterns:
-  - reINVITE
+sip_patterns:
   - REFER
   - Replaces
+  - reINVITE
 
 headers:
   - X-SendDNIS
-
-success_indicators:
-  - REFER with Replaces
-  - NOTIFY SIP/2.0 200 OK

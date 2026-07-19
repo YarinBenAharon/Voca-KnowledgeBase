@@ -1,0 +1,25 @@
+{
+  "name": "voca-kb",
+  "fields": [
+    {
+      "name": "id",
+      "type": "Edm.String",
+      "key": true
+    },
+    {
+      "name": "type",
+      "type": "Edm.String",
+      "searchable": true
+    },
+    {
+      "name": "name",
+      "type": "Edm.String",
+      "searchable": true
+    },
+    {
+      "name": "content",
+      "type": "Edm.String",
+      "searchable": true
+    }
+  ]
+}

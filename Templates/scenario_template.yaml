@@ -1,8 +1,8 @@
-scenario:
+id:
+type: scenario
+name:
 
 business_goal:
-
-components:
 
 headers:
 
