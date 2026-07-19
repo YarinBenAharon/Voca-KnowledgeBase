@@ -1,0 +1,9 @@
+scenario: Worker App Outbound
+
+components_not_involved:
+  - voca_sbc
+  - voca_ivr
+  - freeswitch
+
+caller_id:
+  agent_did

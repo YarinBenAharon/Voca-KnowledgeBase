@@ -1,0 +1,5 @@
+issue:
+  Queue Call Reaches Voicemail
+
+root_cause:
+  X-MS-RoutingPolicies missing

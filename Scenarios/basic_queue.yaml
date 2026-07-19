@@ -1,0 +1,13 @@
+scenario: Basic Queue
+
+call_legs:
+  - customer_sbc_to_voca_sbc
+  - voca_sbc_to_ivr
+  - ivr_to_freeswitch
+  - freeswitch_to_customer_sbc
+
+headers:
+  - X-SendDNIS
+  - X-DispatchDest
+  - X-MS-RoutingPolicies
+  - X-Voca-CallID

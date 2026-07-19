@@ -1,0 +1,11 @@
+scenario: Blind Transfer
+
+business_goal:
+  Transfer caller without consultation.
+
+patterns:
+  - REFER
+
+success_indicators:
+  - REFER
+  - NOTIFY SIP/2.0 200 OK

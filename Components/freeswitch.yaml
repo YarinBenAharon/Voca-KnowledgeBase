@@ -1,0 +1,9 @@
+component: FreeSWITCH
+
+responsible_for:
+  - outbound_dialing
+  - bridge_creation
+
+not_responsible_for:
+  - queue_decisions
+  - worker_selection

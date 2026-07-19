@@ -1,0 +1,8 @@
+scenario: Live Monitoring
+
+identifier:
+  from_name: BargeIn
+
+common_failures:
+  - anonymous_calls_blocked
+  - incorrect_from_name

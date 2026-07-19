@@ -1,0 +1,11 @@
+component: Voca IVR
+
+responsible_for:
+  - queue_logic
+  - worker_selection
+  - skill_evaluation
+  - destination_selection
+
+not_responsible_for:
+  - sip_routing
+  - teams_connectivity

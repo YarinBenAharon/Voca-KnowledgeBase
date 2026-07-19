@@ -1,0 +1,7 @@
+component: Voca SBC
+
+responsible_for:
+  - sip_routing
+  - sip_transport
+  - refer_handling
+  - message_manipulation

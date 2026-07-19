@@ -1,0 +1,8 @@
+question:
+  Listen Whisper or BargeIn?
+
+can_be_answered_from_sbc:
+  false
+
+investigate:
+  Application logs

@@ -1,0 +1,10 @@
+scenario: Call On Behalf Of Queue
+
+caller_id:
+  queue_number
+
+requirements:
+  - teams_route
+  - sbc_manipulation_1
+  - sbc_manipulation_2
+  - sbc_manipulation_3

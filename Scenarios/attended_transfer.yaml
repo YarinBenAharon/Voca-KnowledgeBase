@@ -1,0 +1,15 @@
+scenario: Attended Transfer
+
+business_goal:
+  Transfer caller after consultation.
+
+patterns:
+  - reINVITE
+  - REFER
+  - Replaces
+
+headers:
+  - X-SendDNIS
+
+success_indicators:
+  - NOTIFY SIP/2.0 200 OK

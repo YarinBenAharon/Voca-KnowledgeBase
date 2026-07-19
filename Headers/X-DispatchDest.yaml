@@ -1,0 +1,4 @@
+header: X-DispatchDest
+
+purpose:
+  Tell FreeSWITCH where to dial
