@@ -1,0 +1,21 @@
+symptom:
+  Live Monitoring Failed
+
+question:
+  Invite Generated
+
+yes:
+  question:
+    From Name BargeIn
+
+  yes:
+    investigate:
+      Teams Policy
+
+  no:
+    root_cause:
+      Incorrect Display Name
+
+no:
+  investigate:
+    FreeSWITCH

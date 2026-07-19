@@ -1,0 +1,29 @@
+ownership:
+
+  voca_ivr:
+    responsible_for:
+      - queue_logic
+      - worker_selection
+      - skill_evaluation
+
+  freeswitch:
+    responsible_for:
+      - outbound_dialing
+      - bridge_creation
+
+  voca_sbc:
+    responsible_for:
+      - sip_transport
+      - sip_routing
+      - refer_processing
+
+  customer_dr_sbc:
+    responsible_for:
+      - teams_connectivity
+      - provider_connectivity
+
+  microsoft_teams:
+    responsible_for:
+      - user_policies
+      - forwarding_rules
+      - permissions

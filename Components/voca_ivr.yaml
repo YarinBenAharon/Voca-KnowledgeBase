@@ -6,6 +6,9 @@ responsible_for:
   - skill_evaluation
   - destination_selection
 
+outputs:
+  - X-DispatchDest
+
 not_responsible_for:
   - sip_routing
   - teams_connectivity

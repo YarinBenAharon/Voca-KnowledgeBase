@@ -1,0 +1,8 @@
+question:
+  Call never reached SBC
+
+can_be_answered_from_sbc:
+  false
+
+investigate:
+  Microsoft Teams

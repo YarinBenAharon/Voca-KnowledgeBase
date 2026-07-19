@@ -1,0 +1,7 @@
+component: Worker App
+
+special_behaviors:
+
+  live_monitoring:
+    auto_answer:
+      from_name: BargeIn

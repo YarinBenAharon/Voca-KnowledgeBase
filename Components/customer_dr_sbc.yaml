@@ -1,0 +1,6 @@
+component: Customer DR SBC
+
+responsible_for:
+  - teams_connectivity
+  - provider_connectivity
+  - outbound_routing

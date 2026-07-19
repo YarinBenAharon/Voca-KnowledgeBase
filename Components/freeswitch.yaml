@@ -2,8 +2,11 @@ component: FreeSWITCH
 
 responsible_for:
   - outbound_dialing
-  - bridge_creation
+  - call_execution
+
+inputs:
+  - X-DispatchDest
 
 not_responsible_for:
-  - queue_decisions
   - worker_selection
+  - queue_decisions

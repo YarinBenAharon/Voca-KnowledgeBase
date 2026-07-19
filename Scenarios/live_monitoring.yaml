@@ -4,5 +4,5 @@ identifier:
   from_name: BargeIn
 
 common_failures:
-  - anonymous_calls_blocked
+  - teams_blocks_anonymous_calls
   - incorrect_from_name

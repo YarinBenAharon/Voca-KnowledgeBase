@@ -1,0 +1,4 @@
+pattern: X-DispatchDest
+
+meaning:
+  Queue Dispatch

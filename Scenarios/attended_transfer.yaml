@@ -12,4 +12,5 @@ headers:
   - X-SendDNIS
 
 success_indicators:
+  - REFER with Replaces
   - NOTIFY SIP/2.0 200 OK

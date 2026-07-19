@@ -1,0 +1,5 @@
+issue: Call On Behalf Of Queue Fails
+
+possible_causes:
+  - Teams route missing
+  - SBC manipulation missing

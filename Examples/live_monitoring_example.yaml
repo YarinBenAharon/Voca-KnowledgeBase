@@ -1,0 +1,10 @@
+scenario:
+  Live Monitoring
+
+known_good:
+
+  from_name:
+    BargeIn
+
+  result:
+    auto_answer

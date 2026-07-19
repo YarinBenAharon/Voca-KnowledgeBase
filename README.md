@@ -1,11 +1,20 @@
 # Voca Knowledge Base
 
-Knowledge repository for:
+KB v2
 
-- Transfers
-- Queues
-- Worker App
-- Live Monitoring
-- Troubleshooting
+Contents:
+
+- Architecture
+- Components
+- Scenarios
+- SIP Patterns
+- Headers
+- Known Issues
+- Diagnostic Boundaries
+- Troubleshooting Rules
+- Playbooks
+- Investigation Trees
+- Examples
+- Templates
 
 Designed for Azure AI Search and Azure AI Foundry.

@@ -1,0 +1,11 @@
+rule:
+  No SBC Logs
+
+condition:
+  no_invite_found
+
+conclusion:
+  Investigate Teams
+
+confidence:
+  95

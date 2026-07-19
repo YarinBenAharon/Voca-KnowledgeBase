@@ -1,0 +1,10 @@
+playbook:
+  Agent Did Not Receive Queue Call
+
+steps:
+  - verify_customer_call_arrived
+  - verify_ivr_processing
+  - verify_dispatch_header
+  - verify_freeswitch_call
+  - verify_dr_sbc_invite
+  - verify_teams_invite

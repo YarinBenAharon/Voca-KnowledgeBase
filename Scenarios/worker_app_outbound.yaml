@@ -1,9 +1,9 @@
 scenario: Worker App Outbound
 
-components_not_involved:
+components_not_used:
   - voca_sbc
   - voca_ivr
   - freeswitch
 
-caller_id:
+caller_identity:
   agent_did

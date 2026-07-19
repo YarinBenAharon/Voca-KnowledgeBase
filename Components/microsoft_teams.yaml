@@ -1,0 +1,6 @@
+component: Microsoft Teams
+
+responsible_for:
+  - user_policies
+  - call_permissions
+  - forwarding_rules

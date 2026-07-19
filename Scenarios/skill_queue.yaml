@@ -1,7 +1,6 @@
 scenario: Skill Queue
 
-architecture:
-  same_as_basic_queue: true
+same_as_basic_queue: true
 
 difference:
   worker_selected_by_skill_logic

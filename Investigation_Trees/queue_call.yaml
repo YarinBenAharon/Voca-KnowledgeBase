@@ -1,0 +1,21 @@
+symptom:
+  Agent Did Not Receive Queue Call
+
+question:
+  Dispatch Created
+
+yes:
+  question:
+    FreeSWITCH Dialed
+
+  yes:
+    investigate:
+      DR SBC
+
+  no:
+    investigate:
+      FreeSWITCH
+
+no:
+  investigate:
+    IVR

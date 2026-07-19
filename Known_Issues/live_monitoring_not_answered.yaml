@@ -1,5 +1,7 @@
-issue:
-  Live Monitoring Not Answered
+issue: Live Monitoring Not Answered
 
 root_cause:
   Teams anonymous calls blocked
+
+resolution:
+  Disable anonymous call blocking

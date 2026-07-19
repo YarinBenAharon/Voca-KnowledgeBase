@@ -1,7 +1,7 @@
 scenario: Call On Behalf Of Queue
 
-caller_id:
-  queue_number
+caller_identity:
+  queue_did
 
 requirements:
   - teams_route

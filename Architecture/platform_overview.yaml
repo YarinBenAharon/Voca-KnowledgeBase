@@ -1,4 +1,5 @@
 platform:
+
   customer_dr_sbc:
     purpose: Customer Edge SBC
 

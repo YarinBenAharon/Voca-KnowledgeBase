@@ -1,0 +1,10 @@
+scenario:
+  Call On Behalf Of Queue
+
+known_good:
+
+  request_uri:
+    destination+queue
+
+  result:
+    queue_number_presented

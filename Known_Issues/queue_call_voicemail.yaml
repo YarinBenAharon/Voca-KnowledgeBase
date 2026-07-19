@@ -1,0 +1,7 @@
+issue: Queue Call Reached Voicemail
+
+root_cause:
+  Missing X-MS-RoutingPolicies
+
+resolution:
+  Verify SIP manipulation

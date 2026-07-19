@@ -1,0 +1,11 @@
+rule:
+  Live Monitoring Auto Answer Failure
+
+condition:
+  From Name != BargeIn
+
+conclusion:
+  Worker App will not auto answer
+
+confidence:
+  95

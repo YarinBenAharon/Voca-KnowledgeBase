@@ -1,7 +1,4 @@
 header: X-MS-RoutingPolicies
 
-value:
-  disable_forwarding
-
 purpose:
-  Prevent Teams forwarding
+  Disable Teams forwarding

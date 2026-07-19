@@ -1,0 +1,9 @@
+rule:
+  Transfer Success
+
+conditions:
+  - REFER present
+  - NOTIFY SIP/2.0 200 OK
+
+confidence:
+  98

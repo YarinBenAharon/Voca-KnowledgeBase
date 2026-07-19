@@ -1,0 +1,8 @@
+playbook:
+  Live Monitoring Failed
+
+steps:
+  - verify_invite_generated
+  - verify_bargein_name
+  - verify_teams_policy
+  - verify_auto_answer
